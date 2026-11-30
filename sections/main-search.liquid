@@ -1,0 +1,54 @@
+<section class="kr-section">
+  <div class="kr-container">
+    <div class="kr-section__head">
+      <div>
+        <span class="kr-eyebrow">Buscar</span>
+        <h1 class="kr-section__title">
+          {%- if search.performed -%}
+            Resultados para “{{ search.terms | escape }}”
+          {%- else -%}
+            Buscar en la tienda
+          {%- endif -%}
+        </h1>
+      </div>
+    </div>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="kr-search-form">
+      <label class="kr-visually-hidden" for="kr-search-{{ section.id }}">Buscar</label>
+      <input id="kr-search-{{ section.id }}" class="kr-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="¿Qué estás buscando?" autocomplete="off">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="kr-btn">Buscar</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by section.settings.results_per_page -%}
+        {%- if search.results.size == 0 -%}
+          <p class="kr-empty">No encontramos resultados para “{{ search.terms | escape }}”. Prueba con otra palabra.</p>
+        {%- else -%}
+          <div class="kr-grid">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- else -%}
+                <a href="{{ item.url }}" class="kr-card kr-card--text">
+                  <h3 class="kr-card__title">{{ item.title | escape }}</h3>
+                  <p class="kr-card__sub">{% if item.object_type == 'article' %}Artículo{% else %}Página{% endif %}</p>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {% render 'pagination', paginate: paginate %}
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Búsqueda",
+  "settings": [
+    { "type": "range", "id": "results_per_page", "min": 6, "max": 24, "step": 3, "default": 12, "label": "Resultados por página" }
+  ]
+}
+{% endschema %}

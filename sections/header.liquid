@@ -1,13 +1,18 @@
 <header class="kr-header">
   <div class="kr-container kr-header__inner">
+    <details class="kr-mobile-menu">
+      <summary class="kr-mobile-menu__toggle">
+        <span class="kr-mobile-menu__icon" aria-hidden="true"></span>
+        <span class="kr-visually-hidden">Menú</span>
+      </summary>
+      <nav class="kr-mobile-menu__panel" aria-label="Navegación móvil">
+        {% render 'nav-links', menu: section.settings.menu %}
+        <a href="{{ routes.search_url }}">Buscar</a>
+      </nav>
+    </details>
+
     <nav class="kr-nav" aria-label="Navegación principal">
-      {% for link in section.settings.menu.links %}
-        {% assign link_url = link.url %}
-        {% if link.title == 'Catálogo' or link.title == 'Catalogo' or link.title == 'Catalog' %}
-          {% assign link_url = routes.all_products_collection_url %}
-        {% endif %}
-        <a href="{{ link_url }}">{{ link.title }}</a>
-      {% endfor %}
+      {% render 'nav-links', menu: section.settings.menu %}
     </nav>
 
     <a href="{{ routes.root_url }}" class="kr-logo">

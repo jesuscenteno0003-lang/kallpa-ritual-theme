@@ -1,0 +1,12 @@
+{%- comment -%}
+  Enlaces del menú principal (se usa en el menú de escritorio y en el móvil).
+  Parámetros:
+  - menu: objeto link_list (obligatorio)
+{%- endcomment -%}
+{%- for link in menu.links -%}
+  {%- assign link_url = link.url -%}
+  {%- if link.title == 'Catálogo' or link.title == 'Catalogo' or link.title == 'Catalog' -%}
+    {%- assign link_url = routes.all_products_collection_url -%}
+  {%- endif -%}
+  <a href="{{ link_url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+{%- endfor -%}

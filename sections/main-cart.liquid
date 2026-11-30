@@ -1,0 +1,62 @@
+<section class="kr-section">
+  <div class="kr-container">
+    <div class="kr-section__head">
+      <div>
+        <span class="kr-eyebrow">Tu selección</span>
+        <h1 class="kr-section__title">Bolsa</h1>
+      </div>
+    </div>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="kr-empty">
+        <p>Tu bolsa está vacía.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="kr-btn">Seguir explorando</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="kr-cart" novalidate>
+        <div class="kr-cart__items">
+          {%- for item in cart.items -%}
+            {%- assign item_alt = item.image.alt | default: item.product.title -%}
+            <div class="kr-cart-item">
+              <a href="{{ item.url }}" class="kr-cart-item__media">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 300', sizes: '96px', alt: item_alt }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'kr-placeholder' }}
+                {%- endif -%}
+              </a>
+              <div>
+                <a href="{{ item.url }}" class="kr-cart-item__title">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="kr-cart-item__meta">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                <p class="kr-cart-item__meta">{{ item.final_price | money }}</p>
+                <label class="kr-visually-hidden" for="kr-qty-{{ item.index }}">Cantidad de {{ item.product.title | escape }}</label>
+                <input id="kr-qty-{{ item.index }}" class="kr-input kr-input--qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+                <p><a href="{{ item.url_to_remove }}" class="kr-cart-item__remove">Quitar</a></p>
+              </div>
+              <div class="kr-cart-item__price">{{ item.final_line_price | money }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <aside class="kr-cart__summary" aria-label="Resumen del pedido">
+          <div class="kr-cart__row">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="kr-cart__note">Los impuestos y el envío se calculan al finalizar la compra.</p>
+          <button type="submit" name="update" class="kr-btn kr-btn--ghost kr-btn--block">Actualizar bolsa</button>
+          <button type="submit" name="checkout" class="kr-btn kr-btn--block">Finalizar compra</button>
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bolsa",
+  "settings": []
+}
+{% endschema %}
