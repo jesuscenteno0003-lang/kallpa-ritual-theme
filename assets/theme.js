@@ -1,0 +1,4 @@
+document.addEventListener('DOMContentLoaded', function () {
+  document.documentElement.classList.remove('no-js');
+  console.info('KALLPA RITUAL - Tema cargado correctamente');
+});

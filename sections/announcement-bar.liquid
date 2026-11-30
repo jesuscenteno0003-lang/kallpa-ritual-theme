@@ -1,0 +1,17 @@
+<div class="kr-announcement" role="status">
+  {{ section.settings.text | escape }}
+</div>
+
+{% schema %}
+{
+  "name": "Barra de anuncios",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Texto del anuncio",
+      "default": "Envío gratuito a Lima Metropolitana por compras mayores a S/ 150 · Pagos con Yape, Plin y tarjetas"
+    }
+  ]
+}
+{% endschema %}

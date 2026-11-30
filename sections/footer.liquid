@@ -1,0 +1,47 @@
+<footer class="kr-footer">
+  <div class="kr-container">
+    <div class="kr-footer__grid">
+      <div>
+        <div class="kr-footer__brand">KALLPA RITUAL</div>
+        <p class="kr-pillar__text">{{ section.settings.about_text | escape }}</p>
+      </div>
+
+      <div>
+        <h4 class="kr-footer__heading">Explorar</h4>
+        <ul class="kr-footer__list">
+          <li><a href="/collections/skincare">Skincare botánico</a></li>
+          <li><a href="/collections/aromaterapia">Aromaterapia</a></li>
+          <li><a href="/collections/meditacion">Meditación</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="kr-footer__heading">Atención Lima · Perú</h4>
+        <ul class="kr-footer__list">
+          <li><a href="/pages/envios">Política de envíos</a></li>
+          <li><a href="/pages/cambios">Cambios y garantía</a></li>
+          <li><a href="/pages/contacto">Contacto y WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kr-footer__bottom">
+      <span>© {{ 'now' | date: "%Y" }} KALLPA RITUAL · Lima, Perú.</span>
+      <span>Yape · Plin · Visa · Mastercard</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Pie de página",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "about_text",
+      "label": "Texto de marca",
+      "default": "Rituales cotidianos de cuidado de la piel, aromaterapia y meditación. Curado en Lima para una vida más pausada."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+<header class="kr-header">
+  <div class="kr-container kr-header__inner">
+    <nav class="kr-nav" aria-label="Navegación principal">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <a href="{{ routes.root_url }}" class="kr-logo">
+      {{ section.settings.brand_name | default: shop.name | escape }}
+    </a>
+
+    <div class="kr-actions">
+      <a href="{{ routes.search_url }}">Buscar</a>
+      <a href="{{ routes.cart_url }}" aria-label="Bolsa, {{ cart.item_count }} productos">Bolsa ({{ cart.item_count }})</a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Encabezado",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Nombre de la marca",
+      "default": "KALLPA RITUAL"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú principal",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

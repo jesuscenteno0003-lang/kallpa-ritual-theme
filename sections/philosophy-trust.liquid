@@ -1,0 +1,50 @@
+<section class="kr-section">
+  <div class="kr-container">
+    <div class="kr-section__head">
+      <div>
+        <span class="kr-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        <h2 class="kr-section__title">{{ section.settings.title | escape }}</h2>
+      </div>
+    </div>
+
+    <div class="kr-pillars">
+      {% for block in section.blocks %}
+        <div class="kr-pillar" {{ block.shopify_attributes }}>
+          <div class="kr-pillar__num">0{{ forloop.index }}</div>
+          <h3 class="kr-pillar__title">{{ block.settings.heading | escape }}</h3>
+          <p class="kr-pillar__text">{{ block.settings.text | escape }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pilares de confianza",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Subtítulo", "default": "NUESTRO COMPROMISO" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Calma desde el origen hasta tu puerta" }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pilar",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Título", "default": "Selección curada" },
+        { "type": "textarea", "id": "text", "label": "Descripción", "default": "Productos seleccionados por sus materiales, utilidad y capacidad de convertir una rutina en un momento de calma." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pilares de confianza",
+      "blocks": [
+        { "type": "pillar", "settings": { "heading": "Curaduría consciente", "text": "Fórmulas botánicas y objetos de diseño sereno seleccionados para acompañar tus rituales diarios." } },
+        { "type": "pillar", "settings": { "heading": "Despacho a Lima", "text": "Coordinamos cada pedido con seguimiento claro y comunicación cercana durante todo el proceso." } },
+        { "type": "pillar", "settings": { "heading": "Compra segura", "text": "Paga con los métodos disponibles en Shopify y recibe atención antes, durante y después de tu compra." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+<section class="kr-section" aria-labelledby="rituals-title-{{ section.id }}">
+  <div class="kr-container">
+    <div class="kr-section__head">
+      <div>
+        <span class="kr-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        <h2 id="rituals-title-{{ section.id }}" class="kr-section__title">{{ section.settings.title | escape }}</h2>
+      </div>
+      {% if section.settings.collection != blank %}
+        <a href="{{ section.settings.collection.url }}" class="kr-eyebrow">Ver todo →</a>
+      {% endif %}
+    </div>
+
+    <div class="kr-grid">
+      {% assign selected_collection = section.settings.collection %}
+      {% if selected_collection != blank and selected_collection.products_count > 0 %}
+        {% for product in selected_collection.products limit: section.settings.products_to_show %}
+          <a href="{{ product.url }}" class="kr-card">
+            <div class="kr-card__media">
+              {% if product.type != blank %}<span class="kr-card__tag">{{ product.type | escape }}</span>{% endif %}
+              {% if product.featured_image %}
+                {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: product.title }}
+              {% endif %}
+            </div>
+            <div class="kr-card__meta">
+              <h3 class="kr-card__title">{{ product.title | escape }}</h3>
+              <span class="kr-card__price">{{ product.price | money }}</span>
+            </div>
+            <p class="kr-card__sub">{{ product.metafields.custom.subtitulo | default: product.vendor | escape }}</p>
+          </a>
+        {% endfor %}
+      {% else %}
+        <div class="kr-card">
+          <div class="kr-card__media"><span class="kr-card__tag">Skincare</span><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80" alt="Sérum botánico" width="800" height="1000" loading="lazy"></div>
+          <div class="kr-card__meta"><h3 class="kr-card__title">Sérum Botánico Andino</h3><span class="kr-card__price">S/ 119.00</span></div>
+          <p class="kr-card__sub">Hidratación profunda · Todo tipo de piel</p>
+        </div>
+        <div class="kr-card">
+          <div class="kr-card__media"><span class="kr-card__tag">Aromaterapia</span><img src="https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=800&q=80" alt="Difusor cerámico" width="800" height="1000" loading="lazy"></div>
+          <div class="kr-card__meta"><h3 class="kr-card__title">Difusor Ultrasónico Piedra</h3><span class="kr-card__price">S/ 165.00</span></div>
+          <p class="kr-card__sub">Niebla fría silenciosa · Cerámica mate</p>
+        </div>
+        <div class="kr-card">
+          <div class="kr-card__media"><span class="kr-card__tag">Meditación</span><img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Cojín de meditación" width="800" height="1000" loading="lazy"></div>
+          <div class="kr-card__meta"><h3 class="kr-card__title">Cojín Zafu de Lino Crudo</h3><span class="kr-card__price">S/ 145.00</span></div>
+          <p class="kr-card__sub">Relleno de cáscara de trigo sarraceno</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Selección de rituales",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Subtítulo", "default": "CURADURÍA ESENCIAL" },
+    { "type": "text", "id": "title", "label": "Título de sección", "default": "Favoritos de la casa" },
+    { "type": "collection", "id": "collection", "label": "Colección de Shopify" },
+    { "type": "range", "id": "products_to_show", "min": 3, "max": 9, "step": 3, "default": 6, "label": "Cantidad de productos" }
+  ],
+  "presets": [{ "name": "Selección de rituales" }]
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-editorial",
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-rituals",
+      "settings": {}
+    },
+    "trust": {
+      "type": "philosophy-trust",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "featured",
+    "trust"
+  ]
+}
