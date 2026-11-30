@@ -1,0 +1,36 @@
+<section class="kr-section">
+  <div class="kr-container">
+    <div class="kr-section__head">
+      <div>
+        <span class="kr-eyebrow">Colección</span>
+        <h1 class="kr-section__title">{{ collection.title | escape }}</h1>
+      </div>
+    </div>
+
+    {%- if collection.description != blank -%}
+      <div class="kr-richtext kr-collection__desc">{{ collection.description }}</div>
+    {%- endif -%}
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- if collection.products.size == 0 -%}
+        <p class="kr-empty">Todavía no hay productos en esta colección.</p>
+      {%- else -%}
+        <div class="kr-grid">
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Colección",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "min": 6, "max": 24, "step": 3, "default": 12, "label": "Productos por página" }
+  ]
+}
+{% endschema %}

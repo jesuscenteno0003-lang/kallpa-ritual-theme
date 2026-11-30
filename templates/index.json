@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -6,10 +15,38 @@
     },
     "featured": {
       "type": "featured-rituals",
-      "settings": {}
+      "settings": { "collection": "all" }
     },
     "trust": {
       "type": "philosophy-trust",
+      "blocks": {
+        "pillar-curaduria": {
+          "type": "pillar",
+          "settings": {
+            "heading": "Curaduría consciente",
+            "text": "Fórmulas botánicas y objetos de diseño sereno seleccionados para acompañar tus rituales diarios."
+          }
+        },
+        "pillar-despacho": {
+          "type": "pillar",
+          "settings": {
+            "heading": "Despacho a Lima",
+            "text": "Coordinamos cada pedido con seguimiento claro y comunicación cercana durante todo el proceso."
+          }
+        },
+        "pillar-compra": {
+          "type": "pillar",
+          "settings": {
+            "heading": "Compra segura",
+            "text": "Paga con los métodos disponibles en Shopify y recibe atención antes, durante y después de tu compra."
+          }
+        }
+      },
+      "block_order": [
+        "pillar-curaduria",
+        "pillar-despacho",
+        "pillar-compra"
+      ],
       "settings": {}
     }
   },

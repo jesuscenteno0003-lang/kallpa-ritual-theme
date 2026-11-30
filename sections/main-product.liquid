@@ -1,0 +1,88 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign on_sale = false -%}
+{%- if current_variant.compare_at_price > current_variant.price -%}
+  {%- assign on_sale = true -%}
+{%- endif -%}
+
+<section class="kr-section kr-product" data-kr-product>
+  <div class="kr-container kr-product__grid">
+    <div class="kr-product__gallery">
+      {%- for media in product.media -%}
+        {%- if media.media_type == 'image' -%}
+          {%- assign media_alt = media.alt | default: product.title -%}
+          <div class="kr-product__media">
+            {%- if forloop.first -%}
+              {{ media.preview_image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200', sizes: '(min-width: 901px) 55vw, 100vw', alt: media_alt }}
+            {%- else -%}
+              {{ media.preview_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600, 900, 1200', sizes: '(min-width: 901px) 55vw, 100vw', alt: media_alt }}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="kr-product__media">
+          {{ 'product-1' | placeholder_svg_tag: 'kr-placeholder' }}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="kr-product__info">
+      {%- if product.vendor != blank -%}
+        <span class="kr-eyebrow">{{ product.vendor | escape }}</span>
+      {%- endif -%}
+      <h1 class="kr-product__title">{{ product.title | escape }}</h1>
+
+      <div class="kr-product__price">
+        <s class="kr-product__compare" data-kr-compare{% unless on_sale %} hidden{% endunless %}>
+          {%- if on_sale -%}{{ current_variant.compare_at_price | money }}{%- endif -%}
+        </s>
+        <span data-kr-price>{{ current_variant.price | money }}</span>
+      </div>
+
+      {%- form 'product', product, class: 'kr-product__form' -%}
+        {%- if form.errors -%}
+          <div class="kr-notice" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- else -%}
+          <div>
+            <label class="kr-field__label" for="kr-variant-{{ section.id }}">{{ product.options | join: ' / ' | escape }}</label>
+            <select id="kr-variant-{{ section.id }}" name="id" class="kr-select" data-kr-variant-select>
+              {%- for variant in product.variants -%}
+                <option value="{{ variant.id }}" {% if variant.id == current_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %} data-price="{{ variant.price | money | escape }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}" data-available="{{ variant.available }}">
+                  {{- variant.title | escape -}}
+                  {%- unless variant.available %} — Agotado{% endunless -%}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+
+        <div>
+          <label class="kr-field__label" for="kr-qty-{{ section.id }}">Cantidad</label>
+          <input id="kr-qty-{{ section.id }}" class="kr-input kr-product__qty" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+        </div>
+
+        <button type="submit" name="add" class="kr-btn kr-btn--block" data-kr-add-button data-label-add="Agregar a la bolsa" data-label-soldout="Agotado" {% unless current_variant.available %}disabled{% endunless %}>
+          {%- if current_variant.available -%}Agregar a la bolsa{%- else -%}Agotado{%- endif -%}
+        </button>
+      {%- endform -%}
+
+      {%- if product.description != blank -%}
+        <div class="kr-richtext kr-product__desc">{{ product.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Producto",
+  "settings": []
+}
+{% endschema %}

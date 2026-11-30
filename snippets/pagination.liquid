@@ -1,0 +1,16 @@
+{%- comment -%}
+  Paginación simple (anterior / siguiente).
+  Parámetros:
+  - paginate: objeto paginate (obligatorio)
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="kr-pagination" aria-label="Paginación">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" class="kr-pagination__link" rel="prev">← Anterior</a>
+    {%- endif -%}
+    <span class="kr-pagination__status">Página {{ paginate.current_page }} de {{ paginate.pages }}</span>
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" class="kr-pagination__link" rel="next">Siguiente →</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

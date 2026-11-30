@@ -1,0 +1,31 @@
+{%- comment -%}
+  Tarjeta de producto reutilizable (inicio, colecciones y búsqueda).
+  Parámetros:
+  - product: objeto producto (obligatorio)
+{%- endcomment -%}
+{%- assign card_alt = product.featured_image.alt | default: product.title -%}
+<a href="{{ product.url }}" class="kr-card">
+  <div class="kr-card__media">
+    {%- if product.type != blank -%}
+      <span class="kr-card__tag">{{ product.type | escape }}</span>
+    {%- endif -%}
+    {%- unless product.available -%}
+      <span class="kr-card__tag kr-card__tag--end">Agotado</span>
+    {%- endunless -%}
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 901px) 33vw, 100vw', alt: card_alt }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'kr-placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="kr-card__meta">
+    <h3 class="kr-card__title">{{ product.title | escape }}</h3>
+    <span class="kr-card__price">
+      {%- if product.compare_at_price > product.price -%}
+        <s class="kr-card__compare">{{ product.compare_at_price | money }}</s>
+      {%- endif -%}
+      {{ product.price | money }}
+    </span>
+  </div>
+  <p class="kr-card__sub">{{ product.metafields.custom.subtitulo | default: product.vendor | escape }}</p>
+</a>
