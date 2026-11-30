@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Kallpa Ritual",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Identidad de la tienda"
+      },
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Nombre de la marca",
+        "default": "KALLPA RITUAL"
+      }
+    ]
+  }
+]
